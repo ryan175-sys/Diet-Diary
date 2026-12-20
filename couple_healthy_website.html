@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f5f0">
+<title>Couple Healthy｜雙人健康日記</title>
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--ink:#343b36;--muted:#858b83;--green:#78917c;--green2:#e7eee7;--line:#e9e9e2;--peach:#f4e7dc;--shadow:0 8px 28px #3546380b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 90px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:800}.month{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px;color:var(--ink)}
+h1{font-size:26px;margin:3px 0 4px}h2{font-size:19px;margin:0 0 14px}.sub{color:var(--muted);font-size:13px}.hero{background:linear-gradient(130deg,#e7eee7,#f4eee6);padding:22px;border-radius:22px;margin-bottom:16px}.hero p{margin:5px 0 0;color:#647267;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:24px;display:block;margin-top:4px}.unit{font-size:12px;color:var(--muted);font-weight:400}
+.tabs{display:flex;gap:7px;overflow:auto;margin:18px 0 14px;padding-bottom:3px}.tab{border:0;border-radius:20px;padding:10px 15px;background:#eaeae4;color:#60685f;white-space:nowrap;font-weight:650}.tab.active{background:var(--green);color:white}
+.panel{display:none}.panel.active{display:block}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #c8d8ca;border-color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:#fff;font-weight:700;margin-top:14px;width:100%;cursor:pointer}.btn.light{background:var(--green2);color:#526b56}.btn.small{width:auto;margin:0;padding:7px 10px;font-size:12px}.person{display:flex;gap:8px}.person button{flex:1;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px}.person button.selected{background:var(--green2);border-color:var(--green);color:#48644c;font-weight:700}
+.entry{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.entry:last-child{border-bottom:0}.entry strong{font-size:14px}.entry small{display:block;color:var(--muted);font-size:12px}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--green2);color:#58705b;white-space:nowrap}.pill.warn{background:var(--peach);color:#986b4d}.muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.personcard{margin-bottom:12px}.personline{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.bar{height:7px;background:#edf0ea;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);border-radius:9px}
+canvas{width:100%;height:220px;display:block}.chartnote{font-size:12px;color:var(--muted);margin-top:8px}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="brand">COUPLE HEALTHY · OUR LITTLE HABIT</div><input class="month" id="monthPick" type="month"></div>
+ <div class="hero"><div class="sub">一起慢慢變健康 ♡</div><h1>雙人健康日記</h1><p>記錄飲料、斷食、每日習慣，也別忘了看看體重的長期變化。</p></div>
+ <div class="stats">
+  <div class="stat"><small>本月飲料紀錄</small><strong id="sDrinks">0</strong><span class="unit">杯／份</span></div>
+  <div class="stat"><small>含糖飲料</small><strong id="sSugar">0</strong><span class="unit">杯／份</span></div>
+  <div class="stat"><small>完成 14 小時斷食</small><strong id="sFast">0</strong><span class="unit">次</span></div>
+  <div class="stat"><small>本月體重紀錄</small><strong id="sWeight">0</strong><span class="unit">筆</span></div>
+ </div>
+ <nav class="tabs">
+  <button class="tab active" data-tab="home">首頁</button><button class="tab" data-tab="drink">飲料紀錄</button><button class="tab" data-tab="fast">14:10 斷食</button><button class="tab" data-tab="check">每日打卡</button><button class="tab" data-tab="weight">體重變化</button>
+ </nav>
+ <section class="panel active" id="home">
+  <div class="sectionhead"><h2>本月小目標</h2><span class="sub" id="monthLabel"></span></div>
+  <div class="card personcard" id="homeMe"></div><div class="card personcard" id="homePartner"></div>
+  <div class="card"><h2>最近飲料紀錄</h2><div id="recentDrinks"></div></div>
+  <p class="chartnote">小提醒：體重每天可能因水分、飲食和作息而波動，建議觀察長期趨勢，不用被單日數字影響心情。</p>
+ </section>
+ <section class="panel" id="drink">
+  <div class="sectionhead"><h2>新增飲料紀錄</h2></div>
+  <div class="card">
+   <div class="person" id="drinkPerson"><button class="selected" data-person="我">我</button><button data-person="另一半">另一半</button></div>
+   <div class="grid2"><div><label>日期</label><input type="date" id="dDate"></div><div><label>飲料名稱</label><input id="dName" placeholder="例如：珍珠奶茶"></div></div>
+   <div class="grid2"><div><label>飲料類型</label><select id="dType"><option>手搖飲</option><option>咖啡</option><option>茶</option><option>果汁</option><option>汽水</option><option>乳飲品</option><option>其他</option></select></div><div><label>甜度</label><select id="dSugar"><option>無糖</option><option>微糖</option><option>半糖</option><option>少糖</option><option>全糖</option><option>不適用</option></select></div></div>
+   <div class="grid2"><div><label>容量</label><select id="dSize"><option>小杯</option><option selected>中杯</option><option>大杯</option><option>瓶裝／罐裝</option><option>其他</option></select></div><div><label>數量</label><input type="number" id="dQty" min="1" value="1"></div></div>
+   <button class="btn" id="addDrink">儲存飲料紀錄</button>
+  </div>
+  <div class="sectionhead" style="margin-top:20px"><h2>飲料清單</h2><span class="sub">依月份顯示</span></div><div class="card" id="drinkList"></div>
+ </section>
+ <section class="panel" id="fast">
+  <h2>14:10 間歇性斷食</h2>
+  <div class="card">
+   <div class="person" id="fastPerson"><button class="selected" data-person="我">我</button><button data-person="另一半">另一半</button></div>
+   <div class="grid2"><div><label>開始斷食時間</label><input type="datetime-local" id="fStart"></div><div><label>結束斷食／第一餐</label><input type="datetime-local" id="fEnd"></div></div>
+   <button class="btn" id="addFast">儲存斷食紀錄</button>
+   <p class="chartnote">填入停止進食及開始第一餐的時間，系統會計算斷食時數。14:10 是一種作息安排，請依身體狀況調整，不必勉強。</p>
+  </div><div class="card" style="margin-top:14px"><h2>本月斷食紀錄</h2><div id="fastList"></div></div>
+ </section>
+ <section class="panel" id="check">
+  <h2>每日習慣打卡</h2>
+  <div class="card">
+   <div class="person" id="checkPerson"><button class="selected" data-person="我">我</button><button data-person="另一半">另一半</button></div>
+   <label>打卡日期</label><input type="date" id="cDate">
+   <div id="checkItems"></div><button class="btn" id="saveCheck">儲存今日打卡</button>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>本月打卡紀錄</h2><div id="checkList"></div></div>
+ </section>
+ <section class="panel" id="weight">
+  <h2>體重變化紀錄</h2>
+  <div class="card">
+   <div class="person" id="weightPerson"><button class="selected" data-person="我">我</button><button data-person="另一半">另一半</button></div>
+   <div class="grid2"><div><label>測量日期</label><input type="date" id="wDate"></div><div><label>體重（公斤）</label><input type="number" id="wValue" min="0" max="500" step="0.1" placeholder="例如：55.5"></div></div>
+   <button class="btn" id="addWeight">新增體重紀錄</button>
+   <p class="chartnote">建議盡量在相近條件下測量，例如起床上完廁所後。體重只是參考，不代表健康的全部。</p>
+  </div>
+  <div class="card" style="margin-top:14px"><h2 id="weightTitle">我的體重趨勢</h2><div id="weightSummary" class="sub"></div><canvas id="weightChart" width="680" height="240"></canvas><div class="chartnote">圖表依日期連線；至少有兩筆紀錄才會顯示變化趨勢。</div></div>
+  <div class="card" style="margin-top:14px"><h2>體重紀錄明細</h2><div id="weightList"></div></div>
+ </section>
+ <div class="foot">資料儲存在目前裝置的瀏覽器中。清除瀏覽資料可能會讓紀錄消失，建議定期備份。</div>
+</div>
+<script>
+const KEY='coupleHealthyWebsiteV1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"drinks":[],"fasts":[],"checks":[],"weights":[]}');
+let selected={drink:'我',fast:'我',check:'我',weight:'我'};
+const $=id=>document.getElementById(id), today=()=>new Date().toLocaleDateString('en-CA');
+const monthNow=()=>today().slice(0,7);
+$('monthPick').value=monthNow();
+['dDate','cDate','wDate'].forEach(id=>$(id).value=today());
+const dtNow=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+$('fStart').value=dtNow();
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function inMonth(x,m){return x.date&&x.date.slice(0,7)===m}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function choose(group,container){$(container).querySelectorAll('button').forEach(b=>{b.classList.toggle('selected',b.dataset.person===selected[group]);b.onclick=()=>{selected[group]=b.dataset.person;choose(group,container);if(group==='weight')renderWeights();if(group==='check')loadCheck();}})}
+['drink','fast','check','weight'].forEach(g=>choose(g,g+'Person'));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(''+b.dataset.tab).classList.add('active');if(b.dataset.tab==='weight')renderWeights();if(b.dataset.tab==='check')loadCheck()});
+$('monthPick').onchange=render;
+$('addDrink').onclick=()=>{if(!$('dName').value.trim())return alert('請填寫飲料名稱');db.drinks.push({id:Date.now(),person:selected.drink,date:$('dDate').value,name:$('dName').value.trim(),type:$('dType').value,sugar:$('dSugar').value,size:$('dSize').value,qty:Math.max(1,+$('dQty').value||1)});$('dName').value='';save()};
+$('addFast').onclick=()=>{let s=new Date($('fStart').value),e=new Date($('fEnd').value);if(! $('fStart').value||!$('fEnd').value||e<=s)return alert('請確認斷食開始及結束時間');let hours=(e-s)/36e5;db.fasts.push({id:Date.now(),person:selected.fast,date:$('fEnd').value.slice(0,10),start:$('fStart').value,end:$('fEnd').value,hours});save();$('fStart').value=$('fEnd').value};
+const items=['喝足夠的水','有吃蔬菜／水果','有活動身體','避免睡前亂吃'];
+function loadCheck(){let date=$('cDate').value;let old=db.checks.find(x=>x.person===selected.check&&x.date===date);$('checkItems').innerHTML=items.map((v,i)=>`<label style="display:flex;align-items:center;gap:10px;color:var(--ink);font-size:14px"><input type="checkbox" style="width:auto" data-i="${i}" ${old?.items[i]?'checked':''}>${v}</label>`).join('')}
+$('cDate').onchange=loadCheck;$('saveCheck').onclick=()=>{let date=$('cDate').value,vals=[...$('checkItems').querySelectorAll('input')].map(x=>x.checked);db.checks=db.checks.filter(x=>!(x.person===selected.check&&x.date===date));db.checks.push({person:selected.check,date,items:vals});save()};
+$('addWeight').onclick=()=>{let v=+$('wValue').value;if(!$('wDate').value||!v||v<=0)return alert('請輸入有效日期和體重');db.weights.push({id:Date.now(),person:selected.weight,date:$('wDate').value,value:v});$('wValue').value='';save()};
+function del(type,id){if(confirm('確定刪除這筆紀錄？')){db[type]=db[type].filter(x=>x.id!==id);save()}}
+function listHTML(arr,formatter,type){return arr.length?arr.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="entry"><div>${formatter(x)}</div><button class="btn small light" onclick="del('${type}',${x.id})">刪除</button></div>`).join(''):'<div class="empty">目前還沒有紀錄</div>'}
+function renderWeights(){let m=$('monthPick').value,p=selected.weight,arr=db.weights.filter(x=>x.person===p).sort((a,b)=>a.date.localeCompare(b.date));$('weightTitle').textContent=p+'的體重趨勢';let first=arr[0],last=arr[arr.length-1],diff=first&&last?last.value-first.value:0;$('weightSummary').textContent=arr.length?(arr.length+' 筆紀錄｜相較第一筆 '+(diff>0?'+':'')+diff.toFixed(1)+' kg'):'尚未有體重紀錄';let shown=arr.filter(x=>inMonth(x,m));$('weightList').innerHTML=listHTML(shown,x=>`<strong>${x.value.toFixed(1)} kg</strong><small>${x.date}</small>`,'weights');drawChart(arr)}
+function drawChart(arr){let c=$('weightChart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);if(!arr.length){ctx.fillStyle='#92988f';ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('新增體重紀錄後，這裡會顯示趨勢',w/2,h/2);return}let vals=arr.map(x=>x.value),min=Math.min(...vals)-1,max=Math.max(...vals)+1;if(max-min<2){min-=1;max+=1}let pad=38;ctx.strokeStyle='#e7e9e2';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=pad+i*(h-2*pad)/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke()}let pts=arr.map((x,i)=>({x:arr.length===1?w/2:pad+i*(w-2*pad)/(arr.length-1),y:h-pad-(x.value-min)/(max-min)*(h-2*pad),v:x.value}));ctx.strokeStyle='#78917c';ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();pts.forEach(p=>{ctx.fillStyle='#78917c';ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#59675a';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText(p.v.toFixed(1),p.x,p.y-11)});ctx.fillStyle='#858b83';ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillText(arr[0].date.slice(5),pad,h-10);ctx.textAlign='right';ctx.fillText(arr[arr.length-1].date.slice(5),w-pad,h-10)}
+function render(){let m=$('monthPick').value,dr=db.drinks.filter(x=>inMonth(x,m)),fa=db.fasts.filter(x=>inMonth(x,m)),we=db.weights.filter(x=>inMonth(x,m));$('monthLabel').textContent=m;$('sDrinks').textContent=dr.reduce((a,x)=>a+x.qty,0);$('sSugar').textContent=dr.filter(x=>!['無糖','不適用'].includes(x.sugar)).reduce((a,x)=>a+x.qty,0);$('sFast').textContent=fa.filter(x=>x.hours>=14).length;$('sWeight').textContent=we.length;
+function homeCard(person,target){let checks=db.checks.filter(x=>x.person===person&&inMonth(x,m)),done=checks.reduce((a,x)=>a+x.items.filter(Boolean).length,0),total=checks.length*items.length,fast=db.fasts.filter(x=>x.person===person&&inMonth(x,m)&&x.hours>=14).length,weights=db.weights.filter(x=>x.person===person).sort((a,b)=>a.date.localeCompare(b.date)),latest=weights.at(-1);$(target).innerHTML=`<div class="personline"><strong>${person}</strong><span class="pill">${fast} 次完成 14 小時</span></div><div class="sub">本月習慣打卡 ${done}/${total||0} 項｜最新體重 ${latest?latest.value.toFixed(1)+' kg':'尚未紀錄'}</div><div class="bar" style="margin-top:10px"><span style="width:${total?done/total*100:0}%"></span></div>`}
+homeCard('我','homeMe');homeCard('另一半','homePartner');
+$('recentDrinks').innerHTML=listHTML(dr.slice(-5).reverse(),x=>`<strong>${esc(x.name)} ×${x.qty}</strong><small>${x.date} · ${x.person} · ${x.sugar} · ${x.size}</small>`,'drinks');
+$('drinkList').innerHTML=listHTML(dr,x=>`<strong>${esc(x.name)} ×${x.qty}</strong><small>${x.date} · ${x.person} · ${x.type} · ${x.sugar} · ${x.size}</small>`,'drinks');
+$('fastList').innerHTML=listHTML(fa,x=>`<strong>${x.hours.toFixed(1)} 小時</strong> <span class="pill ${x.hours>=14?'':'warn'}">${x.hours>=14?'達成 14 小時':'未滿 14 小時'}</span><small>${x.date} · ${x.person}</small>`,'fasts');
+let checks=db.checks.filter(x=>inMonth(x,m));$('checkList').innerHTML=listHTML(checks,x=>`<strong>${x.person} · ${x.items.filter(Boolean).length}/4 項完成</strong><small>${x.date}</small>`,'checks');
+renderWeights()}
+render();loadCheck();
+</script>
+</body></html>
